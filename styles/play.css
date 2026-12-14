@@ -1,0 +1,47 @@
+*{box-sizing:border-box}
+body{margin:0;color:#192957;background:radial-gradient(#fff9 2px,transparent 2.5px) 0 0/32px 32px,#d8f4ff;font:700 18px/1.3 "Trebuchet MS",sans-serif;min-height:100vh}
+[data-game=dress-up]{background-color:#ffecd5}
+[data-game=star-hunt]{background-color:#e6e2ff}
+header,main{margin:auto;width:min(96%,960px);text-align:center}
+header,#actions,#settings,#progress{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+header{justify-content:space-between;padding:15px 0;font-size:16px}
+button,a,select{font:inherit;color:inherit;text-decoration:none;background:white;border:2px solid #263667;border-radius:18px;padding:10px 16px;box-shadow:0 4px #263667;cursor:pointer;touch-action:manipulation;max-width:100%}
+button:active,a:active{transform:translateY(3px);box-shadow:none}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:4px solid #ed7100;outline-offset:3px}
+h1{font-size:clamp(29px,5vw,54px);letter-spacing:-.04em;margin:8px 0 16px}
+#progress{margin:14px auto;font-size:16px}
+meter{width:min(42vw,260px);height:22px}
+section{background:#ffffffb8;border:3px solid white;border-radius:32px;padding:16px;margin-bottom:16px}
+#prompt,#next,[aria-pressed=true]{background:#354399;color:white}
+#prompt{font-size:clamp(20px,3vw,32px);border-radius:24px;padding:12px 24px}
+#board,.wardrobe{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:clamp(8px,2vw,20px);margin:24px auto 0}
+#board button{font-size:clamp(18px,3.2vw,36px);padding:10px 4px;border-radius:24px;min-width:0}
+#board button.right{background:#b4f4ce;color:#104536}
+#board button.miss{background:#ffe3d4}
+#board svg{display:block;width:100%;height:min(24vh,210px);margin:auto}
+#feedback{margin:20px auto 0;min-height:1.4em}
+#actions{padding-bottom:22px}
+[data-game=dress-up] #board{grid-template-columns:1fr 1.2fr;margin-top:12px}
+#board .wardrobe{grid-template-columns:1fr 1fr;margin:0}
+.wardrobe button{font-size:clamp(16px,2.4vw,25px)!important}
+#board .wardrobe svg{height:min(12vh,120px)}
+#board .pip{height:min(38vh,360px);background:radial-gradient(ellipse,#ffdf94 0 58%,transparent 59%)}
+[data-game=star-hunt] #board button{font:700 clamp(32px,6vw,74px) Arial,sans-serif;min-height:clamp(105px,22vh,200px)}
+#board .finish{grid-column:1/-1;font-size:36px;padding:30px 0}
+@media(max-width:620px){
+header strong{display:none}
+section{padding:10px}
+button,a,select{padding:9px;font-size:16px}
+#board svg{height:25vw}
+#board .pip{height:63vw}
+#board .wardrobe svg{height:19vw}
+#board button{border-radius:14px}
+[data-game=star-hunt] #board{grid-template-columns:1fr}
+[data-game=star-hunt] #board button{min-height:70px;font-size:38px}
+}
+@media(max-height:600px) and (orientation:landscape){
+header{padding:4px}h1{font-size:24px;margin:-40px auto 18px;pointer-events:none}
+#progress{margin:6px}section{padding:6px;margin-bottom:8px}
+#board,#feedback{margin-top:10px}
+#prompt,button,select{padding:5px 12px}
+}
