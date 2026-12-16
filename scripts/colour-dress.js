@@ -6,20 +6,89 @@ const clothes = {
   'T-shirt':['25 138 190 112','<path fill="#ff765f" d="M90 148l-56 24 15 37 20-8v39h102v-39l20 8 15-37-56-24q-30 30-60 0Z"/><path fill="#ffe452" d="M120 172l8 16 18 3-13 13 3 18-16-9-16 9 3-18-13-13 18-3Z"/>'],
   trousers:['50 208 140 106','<path fill="#5886eb" d="M63 216h114l5 86h-52l-10-47-10 47H58Z"/><path fill="none" d="M64 230h112m-91 0q0 17-22 19m92-19q0 17 22 19"/>'],
   dress:['25 137 190 158','<path fill="#ba87ee" d="M90 148l-56 24 15 37 23-8-30 73q78 23 156 0l-30-73 23 8 15-37-56-24q-30 30-60 0Z"/><path stroke="#fff" stroke-width="10" d="M76 206h88m-101 53q57 16 114 0"/><circle cx="120" cy="206" r="11" fill="#ffdf53"/>'],
-  shoes:['25 277 190 60',[0,1].map(i=>'<g transform="'+(i?'translate(240 0) scale(-1 1)':'')+'"><path fill="#ffb632" d="M58 288h50l4 38H34q-3-24 24-24Z"/><path stroke="white" stroke-width="6" d="M41 319h64m-43-20 6 7m7-8 6 7"/></g>').join('')]
+  shoes:['25 277 190 60',[0,1].map(i=>'<g class="pip-shoe pip-shoe-'+(i?'right':'left')+'"><g transform="'+(i?'translate(240 0) scale(-1 1)':'')+'"><path fill="#ffb632" d="M58 288h50l4 38H34q-3-24 24-24Z"/><path stroke="white" stroke-width="6" d="M41 319h64m-43-20 6 7m7-8 6 7"/></g></g>').join('')]
 };
 const worn = new Map();
-function monster() {
-  return svg('0 0 240 340',`
-    <ellipse cx="120" cy="326" rx="100" ry="10" fill="#25335e22" stroke="none"/>
-    <path fill="#ffb946" d="M52 67Q23 50 38 9q13 28 45 26m104 32q30-17 15-58-13 28-45 26"/>
-    <path fill="#54d6b1" d="M82 137Q34 145 9 216q0 28 25 16l29-30q-9 48 6 61v36q-35 18-10 24h48l13-71 13 71h48q25-6-10-24v-36q15-13 6-61l29 30q25 12 25-16-25-71-73-79Z"/>
-    <path fill="#68e4be" d="M29 97Q26 26 98 29L88 9q26 0 37 18l21-19-2 22q69 3 67 67 1 59-91 59T29 97Z"/>
-    <g fill="white"><circle cx="86" cy="77" r="30"/><circle cx="154" cy="77" r="30"/></g>
-    <g fill="#25335e"><circle cx="92" cy="79" r="13"/><circle cx="148" cy="79" r="13"/><path d="M89 117q31 45 62 0Z"/></g>
-    <path fill="white" stroke-width="2" d="M100 117l8 13 8-13m8 0 8 13 8-13"/>
-    <path stroke="#ff9895" stroke-width="10" d="M53 112h13m108 0h13"/>
-  `+['trousers','T-shirt','dress','shoes'].filter(x=>worn.has(x)).map(x=>piece(x,worn.get(x))).join(''));
+let queuedMotion = null;
+
+const pipDefs = `
+  <defs>
+    <linearGradient id="pip-face-shade" x2=".8" y2="1">
+      <stop stop-color="#b5f2b9"/><stop offset=".49" stop-color="#79e3ab"/><stop offset="1" stop-color="#36bb9c"/>
+    </linearGradient>
+    <linearGradient id="pip-body-shade" x2=".8" y2="1">
+      <stop stop-color="#8ae6b2"/><stop offset="1" stop-color="#25a987"/>
+    </linearGradient>
+    <linearGradient id="pip-horn-shade" x2=".7" y2="1">
+      <stop stop-color="#fff194"/><stop offset="1" stop-color="#f8a94e"/>
+    </linearGradient>
+    <linearGradient id="pip-belly-shade" x2=".4" y2="1">
+      <stop stop-color="#eff8c4"/><stop offset="1" stop-color="#a7e8a9"/>
+    </linearGradient>
+    <radialGradient id="pip-iris-shade">
+      <stop stop-color="#152744"/><stop offset=".76" stop-color="#243458"/><stop offset="1" stop-color="#517e9d"/>
+    </radialGradient>
+    <radialGradient id="pip-halo">
+      <stop stop-color="#fff8ef" stop-opacity=".85"/><stop offset="1" stop-color="#fff8ef" stop-opacity="0"/>
+    </radialGradient>
+    <path id="pip-arm-rest" d="M66 159Q39 153 24 179 6 203 11 219q5 14 19 10 20-5 41-45Z"/>
+    <path id="pip-arm-up" d="M65 179q-31-10-47-43-11-18 0-27 11-7 19 5l27 34 14 12Z"/>
+    <path id="pip-arm-in" d="M66 163q-31 8-44 37-6 14 5 24 19 13 43-2l18-11q9-9 1-17-7-8-19-2l-15 7 20-22Z"/>
+    <path id="pip-glint" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z"/>
+  </defs>`;
+const bothArms = (pose,cls) => `<g class="${cls}" fill="url(#pip-body-shade)">
+  <use href="#pip-arm-${pose}"/><use href="#pip-arm-${pose}" transform="translate(240 0) scale(-1 1)"/>
+</g>`;
+const pipLeg = d => `<path fill="url(#pip-body-shade)" d="${d}"/>`;
+function pipFace() {
+  return `<g class="pip-face">
+    <path fill="url(#pip-horn-shade)" d="M55 68Q22 52 33 11q9 23 48 30m104 27q34-17 22-57-10 23-48 30"/>
+    <path fill="url(#pip-face-shade)" d="M28 105Q25 37 96 35L89 14q22 1 35 18l19-20 1 25q70 2 69 67-1 59-93 59t-92-58Z"/>
+    <path fill="none" stroke="#d8f8bd" stroke-width="5" d="M44 76q12-22 40-28m75 3q24 6 36 25"/>
+    <g fill="#4ab995" stroke="none" opacity=".8"><circle cx="67" cy="63" r="3"/><circle cx="74" cy="58" r="2"/><circle cx="163" cy="57" r="2.8"/><circle cx="171" cy="61" r="2"/></g>
+    <g class="pip-open-eyes">${[84,156].map((x,i)=>`<g>
+      <ellipse cx="${x}" cy="89" rx="26" ry="29" fill="#fffff3"/>
+      <ellipse cx="${x+(i?-3:3)}" cy="91" rx="12" ry="16" fill="url(#pip-iris-shade)" stroke="none"/>
+      <circle cx="${x-1}" cy="85" r="4.3" fill="white" stroke="none"/>
+      <circle cx="${x+5}" cy="96" r="1.8" fill="#cefaf6" stroke="none"/>
+    </g>`).join('')}</g>
+    <g class="pip-happy-eyes" fill="none" stroke-width="4">
+      <path d="M62 94q21-24 42 0m31 0q21-24 42 0"/>
+    </g>
+    <g fill="#ffb5af" stroke="none"><ellipse cx="50" cy="119" rx="14" ry="7"/><ellipse cx="190" cy="119" rx="14" ry="7"/>
+      <path d="M47 119h2m5-2h1m131 2h2m5-2h1" fill="none" stroke="#e67979" stroke-width="2"/></g>
+    <path d="M91 125q29 8 58 0-4 24-29 24t-29-24Z" fill="#25335e"/>
+    <path d="M102 129l7 9 6-7m10 0 6 7 7-9" fill="#fffdf3" stroke="none"/>
+    <path d="M111 144q8-7 18 0-8 5-18 0" fill="#e98baa" stroke="none"/>
+  </g>`;
+}
+const moves = {'T-shirt':'shirt',dress:'dress',trousers:'trousers',shoes:'shoes'};
+function monster(motion) {
+  const garments=['trousers','T-shirt','dress','shoes'].filter(x=>worn.has(x)).map(item=>
+    `<g ${item===motion?'class="pip-new" ':''}data-worn="${item}">${piece(item,worn.get(item))}</g>`
+  ).join('');
+  const glints = [[43,130],[201,116],[25,256],[211,254],[92,28],[166,32]].map(([x,y],i)=>
+    `<g transform="translate(${x} ${y})"><use class="pip-glint" style="--delay:${i*24}ms" href="#pip-glint" fill="${i%2?'#fff5b4':'#fff'}" stroke="#d9a153" stroke-width="1.2"/></g>`
+  ).join('');
+  return svg('-30 -27 300 380',`
+    ${pipDefs}
+    <circle cx="120" cy="150" r="147" fill="url(#pip-halo)" stroke="none"/>
+    <ellipse cx="120" cy="326" rx="98" ry="13" fill="#725268" opacity=".15" stroke="none"/>
+    <ellipse cx="120" cy="326" rx="75" ry="7" fill="#47395f" opacity=".12" stroke="none"/>
+    <g class="pip-stage${motion?' pip-move-'+moves[motion]:''}" data-dressing="${motion||''}">
+      <g class="pip-character">
+        ${bothArms('rest','pip-rest-arms')}
+        ${bothArms('up','pip-reach-arms')}
+        ${bothArms('in','pip-tug-arms')}
+        <path fill="url(#pip-body-shade)" d="M75 143Q120 129 165 143q23 19 18 74l-7 53q-13 18-56 17t-56-17l-7-53q-5-55 18-74Z"/>
+        ${pipLeg('M65 249q17-13 52 0l-10 52q4 17-11 20H55q-16-2-12-13 5-10 21-12Z')}
+        ${pipLeg('M175 249q-17-13-52 0l10 52q-4 17 11 20h41q16-2 12-13-5-10-21-12Z')}
+        <path fill="url(#pip-belly-shade)" stroke="none" d="M88 180q32-23 64 0 25 24 12 62-14 28-44 26-30 2-44-26-13-38 12-62Z"/>
+        ${garments}
+        ${pipFace()}
+      </g>
+      <g class="pip-glints">${glints}</g>
+    </g>`);
 }
 
 const $ = id => document.getElementById(id);
@@ -62,7 +131,7 @@ function equip(item,colour) {
   else if(item!=='shoes')worn.delete('dress');
   worn.set(item,colour);
 }
-function draw() { $('art').innerHTML=monster(); }
+function draw() { const motion=queuedMotion; queuedMotion=null; $('art').innerHTML=monster(motion); }
 function sayFeedback(message='',type='') {
   $('feedback').textContent=message;
   $('feedback').className=`feedback ${type}`;
@@ -110,7 +179,7 @@ function render() {
 }
 function start(nextMode) {
   if(available) window.speechSynthesis.cancel();
-  mode=nextMode;index=0;selected=rounds[0][0];done=false;finished=false;worn.clear();
+  mode=nextMode;index=0;selected=rounds[0][0];done=false;finished=false;queuedMotion=null;worn.clear();
   $('categories').innerHTML=Object.entries(labels).map(([id,label])=>`<button type="button" data-item="${id}">${label}</button>`).join('');
   tiles();sayFeedback();render();
 }
@@ -118,7 +187,7 @@ function choose(item,colour) {
   if(done||finished)return;
   if(mode==='free'){
     if(worn.get(item)===colour){worn.delete(item);sayFeedback(`You took off the ${colour} ${item}.`);}
-    else{equip(item,colour);sayFeedback(`${colour[0].toUpperCase()+colour.slice(1)} ${item}!`,'good');}
+    else{equip(item,colour);queuedMotion=item;sayFeedback(`${colour[0].toUpperCase()+colour.slice(1)} ${item}!`,'good');}
     draw();states();return;
   }
   const [targetItem,targetColour]=rounds[index];
@@ -127,7 +196,7 @@ function choose(item,colour) {
     sayFeedback(clothingRound()?`${clothesPhrase[item]}. Try another item!`:`That’s ${colour}. Try another colour!`,'try');
     return;
   }
-  equip(item,colour);done=true;sayFeedback(`Yes! ${colour[0].toUpperCase()+colour.slice(1)} ${item}.`,'good');render();$('next').focus();
+  equip(item,colour);queuedMotion=item;done=true;sayFeedback(`Yes! ${colour[0].toUpperCase()+colour.slice(1)} ${item}.`,'good');render();$('next').focus();
 }
 $('items').addEventListener('click',e=>{const b=e.target.closest('button[data-item][data-colour]');if(b)choose(b.dataset.item,b.dataset.colour);});
 $('categories').addEventListener('click',e=>{const b=e.target.closest('button[data-item]');if(b){selected=b.dataset.item;tiles();sayFeedback();}});

@@ -14,3 +14,37 @@
   .wardrobe .tile{min-height:94px}.wardrobe #items{gap:7px}.scene-header{padding-top:12px}
   .intro{gap:8px}.intro h1{font-size:clamp(2rem,7vw,3rem)}
 }
+
+/* Each dressed outfit and expression is a vector sprite layer. */
+.colour-scene #art svg{max-height:394px}
+.pip-character{transform-origin:50% 91%;transform-box:view-box}
+.pip-reach-arms,.pip-tug-arms,.pip-happy-eyes,.pip-glints{opacity:0}
+.pip-new,.pip-shoe,.pip-face,.pip-glint{transform-box:fill-box;transform-origin:center}
+.pip-stage[class*="pip-move-"] .pip-character{animation:pip-hop 890ms ease-in-out both}
+.pip-stage[class*="pip-move-"] .pip-open-eyes{animation:pip-open-eyes 840ms linear both}
+.pip-stage[class*="pip-move-"] .pip-happy-eyes{animation:pip-happy-eyes 840ms linear both}
+.pip-stage[class*="pip-move-"] .pip-glints{opacity:1}
+.pip-stage[class*="pip-move-"] .pip-glint{animation:pip-twinkle 460ms ease-out calc(360ms + var(--delay,0ms)) both}
+.pip-move-shirt .pip-new{animation:pip-shirt-on 630ms cubic-bezier(.27,.58,.48,1) both}
+.pip-move-dress .pip-new{animation:pip-dress-on 740ms cubic-bezier(.27,.53,.44,1) both;transform-origin:50% 11%}
+.pip-move-trousers .pip-new{animation:pip-trousers-on 650ms cubic-bezier(.2,.62,.41,1) both;transform-origin:50% 100%}
+.pip-move-shirt .pip-rest-arms,.pip-move-dress .pip-rest-arms,.pip-move-trousers .pip-rest-arms{animation:pip-arms-hide 580ms steps(1,end) both}
+.pip-move-shirt .pip-reach-arms,.pip-move-dress .pip-reach-arms,.pip-move-trousers .pip-tug-arms{animation:pip-arms-show 580ms steps(1,end) both}
+.pip-move-shoes .pip-new .pip-shoe-left{--shoe-x:-40px;--shoe-angle:-17deg;animation:pip-step 570ms cubic-bezier(.25,.55,.42,1) both}
+.pip-move-shoes .pip-new .pip-shoe-right{--shoe-x:40px;--shoe-angle:17deg;animation:pip-step 570ms cubic-bezier(.25,.55,.42,1) 130ms both}
+@keyframes pip-hop{0%,100%{transform:none}18%{transform:translateY(3px) scale(1.025,.98)}48%{transform:translateY(-8px) scale(.99,1.02)}67%{transform:translateY(0) scale(1.018,.988)}84%{transform:translateY(-2px)}}
+@keyframes pip-shirt-on{0%{opacity:0;transform:translate(-23px,-112px) rotate(-17deg) scale(.87)}19%{opacity:1}72%{transform:translate(0,3px) rotate(2deg) scale(1.03)}100%{transform:none}}
+@keyframes pip-dress-on{0%{opacity:0;transform:translate(27px,-109px) rotate(19deg) scale(.92)}18%{opacity:1}60%{transform:translateY(-3px) rotate(-7deg)}80%{transform:rotate(3deg)}100%{transform:none}}
+@keyframes pip-trousers-on{0%{opacity:0;transform:translateY(39px) scale(.87,.64)}20%{opacity:1}70%{transform:translateY(-4px) scale(1.025,1.06)}100%{transform:none}}
+@keyframes pip-step{0%{opacity:0;transform:translate(var(--shoe-x),-8px) rotate(var(--shoe-angle)) scale(.78)}27%{opacity:1;transform:translate(calc(var(--shoe-x) * .55),-18px) rotate(var(--shoe-angle))}74%{transform:translateY(2px) scale(1.02,.97)}100%{transform:none}}
+@keyframes pip-arms-hide{0%,55%{opacity:0}100%{opacity:1}}
+@keyframes pip-arms-show{0%,55%{opacity:1}100%{opacity:0}}
+@keyframes pip-open-eyes{0%,46%,76%,100%{opacity:1}51%,70%{opacity:0}}
+@keyframes pip-happy-eyes{0%,46%,76%,100%{opacity:0}51%,70%{opacity:1}}
+@keyframes pip-twinkle{0%{opacity:0;transform:scale(.25)}30%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(.55)}}
+@media(max-width:750px){.colour-scene #art svg{max-height:226px}}
+@media(prefers-reduced-motion:reduce){
+  .pip-stage,.pip-stage *{animation:none!important}
+  .pip-stage .pip-character,.pip-stage .pip-shoe,.pip-stage .pip-new{transform:none;opacity:1}
+  .pip-stage .pip-glints{opacity:0}
+}
