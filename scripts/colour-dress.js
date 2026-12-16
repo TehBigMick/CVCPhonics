@@ -39,8 +39,10 @@ function piece(item,colour) {
   return shape;
 }
 const rounds = [
-  ['T-shirt','red'],['shoes','blue'],['trousers','green'],['dress','yellow'],
-  ['shoes','red'],['dress','blue'],['T-shirt','green'],['trousers','yellow']
+  ['T-shirt','red','colour'],['shoes','blue','clothes'],
+  ['trousers','green','colour'],['dress','yellow','clothes'],
+  ['shoes','yellow','colour'],['T-shirt','green','clothes'],
+  ['dress','blue','colour'],['trousers','red','clothes']
 ];
 let mode='match',index=0,selected='T-shirt',done=false,finished=false;
 let available='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
@@ -65,13 +67,26 @@ function sayFeedback(message='',type='') {
   $('feedback').textContent=message;
   $('feedback').className=`feedback ${type}`;
 }
+function clothingRound() {
+  return mode==='match' && rounds[index][2]==='clothes';
+}
+function tileOptions() {
+  return clothingRound()
+    ? Object.entries(labels).map(([item,label])=>({item,colour:rounds[index][1],label}))
+    : Object.keys(colours).map(colour=>({item:selected,colour,label:colour[0].toUpperCase()+colour.slice(1)}));
+}
 function tiles() {
-  $('items').innerHTML=Object.entries(colours).map(([name,[,wash,border]])=>`<button class="tile" type="button" data-colour="${name}" style="--wash:${wash};--tile:${border}">${svg(clothes[selected][0],piece(selected,name))}<span>${name[0].toUpperCase()+name.slice(1)}</span></button>`).join('');
+  $('items').innerHTML=tileOptions().map(({item,colour,label})=>{
+    const [,wash,border]=colours[colour];
+    return `<button class="tile" type="button" data-item="${item}" data-colour="${colour}" style="--wash:${wash};--tile:${border}">${svg(clothes[item][0],piece(item,colour))}<span>${label}</span></button>`;
+  }).join('');
   states();
 }
 function states() {
+  const [targetItem,targetColour]=rounds[index];
   for(const button of $('items').children){
-    const active=mode==='free'?worn.get(selected)===button.dataset.colour:done&&rounds[index][1]===button.dataset.colour;
+    const {item,colour}=button.dataset;
+    const active=mode==='free'?worn.get(item)===colour:done&&targetItem===item&&targetColour===colour;
     button.setAttribute('aria-pressed',String(active));button.disabled=done||finished;
   }
   for(const button of $('categories').children) button.setAttribute('aria-pressed',String(button.dataset.item===selected));
@@ -89,8 +104,8 @@ function render() {
   $('clear').hidden=!free; $('categories').hidden=!free; $('items').hidden=finished;
   $('next').hidden=free||!done;
   $('next').textContent=finished?'Play again ↻':index===rounds.length-1?'Finish →':'Next →';
-  $('closet-title').textContent=finished?'You matched all eight!':free?'Choose clothes and a colour':'Choose a colour';
-  $('instructions').textContent=finished?'Try again or make your own outfit.':free?'Tap a colour to put it on. Tap it again to take it off.':'Tap a picture to put it on Pip.';
+  $('closet-title').textContent=finished?'You matched all eight!':free?'Choose clothes and a colour':clothingRound()?'Choose the clothes':'Choose a colour';
+  $('instructions').textContent=finished?'Try again or make your own outfit.':free?'Tap a colour to put it on. Tap it again to take it off.':clothingRound()?'Same colour, different clothes. Tap the right item.':'Same clothes, different colours. Tap the right colour.';
   draw(); states();
 }
 function start(nextMode) {
@@ -99,17 +114,22 @@ function start(nextMode) {
   $('categories').innerHTML=Object.entries(labels).map(([id,label])=>`<button type="button" data-item="${id}">${label}</button>`).join('');
   tiles();sayFeedback();render();
 }
-function choose(colour) {
+function choose(item,colour) {
   if(done||finished)return;
   if(mode==='free'){
-    if(worn.get(selected)===colour){worn.delete(selected);sayFeedback(`You took off the ${colour} ${selected}.`);}
-    else{equip(selected,colour);sayFeedback(`${colour[0].toUpperCase()+colour.slice(1)} ${selected}!`,'good');}
+    if(worn.get(item)===colour){worn.delete(item);sayFeedback(`You took off the ${colour} ${item}.`);}
+    else{equip(item,colour);sayFeedback(`${colour[0].toUpperCase()+colour.slice(1)} ${item}!`,'good');}
     draw();states();return;
   }
-  if(colour!==rounds[index][1]){sayFeedback(`That’s ${colour}. Try another colour!`,'try');return;}
-  equip(selected,colour);done=true;sayFeedback(`Yes! ${colour[0].toUpperCase()+colour.slice(1)} ${selected}.`,'good');render();$('next').focus();
+  const [targetItem,targetColour]=rounds[index];
+  if(item!==targetItem||colour!==targetColour){
+    const clothesPhrase={shoes:'Those are shoes',trousers:'Those are trousers',dress:'That’s a dress','T-shirt':'That’s a T-shirt'};
+    sayFeedback(clothingRound()?`${clothesPhrase[item]}. Try another item!`:`That’s ${colour}. Try another colour!`,'try');
+    return;
+  }
+  equip(item,colour);done=true;sayFeedback(`Yes! ${colour[0].toUpperCase()+colour.slice(1)} ${item}.`,'good');render();$('next').focus();
 }
-$('items').addEventListener('click',e=>{const b=e.target.closest('button[data-colour]');if(b)choose(b.dataset.colour);});
+$('items').addEventListener('click',e=>{const b=e.target.closest('button[data-item][data-colour]');if(b)choose(b.dataset.item,b.dataset.colour);});
 $('categories').addEventListener('click',e=>{const b=e.target.closest('button[data-item]');if(b){selected=b.dataset.item;tiles();sayFeedback();}});
 $('match').addEventListener('click',()=>{if(mode!=='match')start('match');});
 $('free').addEventListener('click',()=>{if(mode!=='free')start('free');});
