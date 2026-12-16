@@ -1,0 +1,16 @@
+:root{--purple:#5135a3;--paper:#fff9ef;--lav:#f0e9fa;--line:#e6dcef}
+.colour-scene{background:linear-gradient(180deg,#fbe1ed 0%,#ffe8df 65%,#eedafe 100%);min-height:320px}
+.colour-scene #art svg{max-height:350px}.colour-scene h2{max-width:420px}.colour-scene #listen{flex:none}
+.wardrobe #items{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wardrobe .tile{grid-template-rows:clamp(62px,10vw,94px) auto;min-height:108px;padding:8px 4px;gap:5px;font-size:clamp(.95rem,2vw,1.22rem);border-color:var(--tile);background:var(--wash);border-radius:16px}
+.wardrobe .tile:enabled:hover{border-color:var(--purple)}
+.wardrobe .tile svg{height:100%;max-width:clamp(80px,11vw,120px)}
+.wardrobe .tile[aria-pressed=true]{border-color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple)}
+.wardrobe .tile:disabled:not([aria-pressed=true]){opacity:.72}
+.wardrobe .categories{margin-bottom:10px}
+#instructions{margin-bottom:11px}.feedback{min-height:2.5em}.actions #next{min-width:110px}
+@media(max-width:750px){
+  .colour-scene{min-height:0}.colour-scene #art svg{max-height:210px}
+  .wardrobe .tile{min-height:94px}.wardrobe #items{gap:7px}.scene-header{padding-top:12px}
+  .intro{gap:8px}.intro h1{font-size:clamp(2rem,7vw,3rem)}
+}

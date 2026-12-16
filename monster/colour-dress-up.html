@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour Dress-Up · Michael’s Phonics Hub</title>
+<link rel="stylesheet" href="../styles/weather-dress.css">
+<link rel="stylesheet" href="../styles/colour-dress.css">
+<script defer src="../scripts/colour-dress.js"></script>
+</head>
+<body>
+<header class="bar"><a href="../index.html#play">← All games</a><span>Michael’s Phonics Hub</span></header>
+<main>
+<section class="intro">
+  <div><p class="eyebrow">L1 · MY CLOTHES &amp; COLOURS</p><h1>Colour Dress-Up</h1><p class="subtitle">Say the colour. Find the clothes. Dress Pip!</p></div>
+  <div class="modes" aria-label="Game mode"><button type="button" id="match" aria-pressed="true">Match the colour</button><button type="button" id="free" aria-pressed="false">Free dress-up</button></div>
+</section>
+<div class="layout">
+  <section class="scene colour-scene" aria-labelledby="prompt">
+    <div class="scene-header"><div><p id="step" class="eyebrow"></p><h2 id="prompt"></h2></div><button type="button" id="listen" hidden aria-label="Hear the instruction">▶ Listen</button></div>
+    <div id="art"></div>
+    <div class="scene-footer"><div id="dots" aria-hidden="true"></div><span id="speak-line"></span></div>
+  </section>
+  <section class="wardrobe" aria-labelledby="closet-title">
+    <div class="closet-header"><div><p class="eyebrow">PIP’S WARDROBE</p><h2 id="closet-title">Choose a colour</h2></div><button type="button" class="quiet" id="clear" hidden>Clear outfit</button></div>
+    <p id="instructions">Tap a picture to put it on Pip.</p>
+    <div id="categories" class="categories" aria-label="Clothes categories" hidden></div>
+    <div id="items" class="items" aria-label="Clothing options"></div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+    <div class="actions"><button type="button" id="next" hidden>Next →</button></div>
+  </section>
+</div>
+<p class="teacher"><strong>Classroom prompt:</strong> “What colour is it?” → “It’s blue.” → “Put on the blue T-shirt.”</p>
+<noscript>Turn on JavaScript to play Colour Dress-Up.</noscript>
+</main>
+</body>
+</html>
