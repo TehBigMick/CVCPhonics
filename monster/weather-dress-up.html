@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dress Pip for six kinds of weather. A classroom game for English learners.">
+<title>Weather Dress-Up · Michael’s Phonics Hub</title>
+<link rel="stylesheet" href="../styles/weather-dress.css">
+<script defer src="../scripts/weather-dress.js"></script>
+</head>
+<body>
+<header class="bar"><a href="../index.html#play">← All games</a><span>Michael’s Phonics Hub</span><button type="button" id="sound" hidden>Sound on</button></header>
+<main>
+<section class="intro" aria-labelledby="title">
+  <div><p class="eyebrow">L4 · WEATHER &amp; CLOTHES</p><h1 id="title">Weather Dress-Up</h1><p class="subtitle">Look outside. Say the weather. Get Pip ready!</p></div>
+  <div class="modes" aria-label="Game mode"><button type="button" id="match" aria-pressed="true">Weather challenge</button><button type="button" id="free" aria-pressed="false">Free dress-up</button></div>
+</section>
+<div class="layout">
+  <section class="scene" id="scene" data-weather="rainy" aria-labelledby="prompt">
+    <div class="scene-header"><div><p id="step" class="eyebrow">Round 1 of 6</p><h2 id="prompt">It’s rainy!</h2></div><button type="button" id="listen" hidden aria-label="Listen to the weather sentence">▶ Listen</button></div>
+    <div id="art"></div>
+    <div class="scene-footer"><div id="dots" aria-hidden="true"></div><span id="speak-line">Say: “It’s rainy.”</span></div>
+  </section>
+  <section class="wardrobe" aria-labelledby="closet-title">
+    <div class="closet-header"><div><p class="eyebrow">PIP’S WARDROBE</p><h2 id="closet-title">What should Pip wear?</h2></div><button type="button" class="quiet" id="clear">Clear outfit</button></div>
+    <p id="instructions">Tap a picture to put it on. Tap it again to take it off.</p>
+    <div id="categories" class="categories" aria-label="Clothes categories"></div>
+    <p id="category-help"></p>
+    <div id="items" class="items" aria-label="Clothing options"></div>
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+    <div class="actions"><button type="button" id="check">Check outfit</button><button type="button" id="next" hidden>Next weather →</button></div>
+  </section>
+</div>
+<p class="teacher"><strong>Classroom prompt:</strong> “How’s the weather?” → “It’s rainy.” → “Put on your rain boots!”</p>
+<noscript>Turn on JavaScript to play Weather Dress-Up.</noscript>
+</main>
+</body>
+</html>
