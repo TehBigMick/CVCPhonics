@@ -33,7 +33,7 @@ const labels = {'T-shirt':'T-shirt',trousers:'Trousers',dress:'Dress',shoes:'Sho
 const originalFills = {'T-shirt':'#ff765f',trousers:'#5886eb',dress:'#ba87ee',shoes:'#ffb632'};
 function piece(item,colour) {
   const [ink,,,trim]=colours[colour];
-  let shape=clothes[item][1].replace(originalFills[item],ink);
+  let shape=clothes[item][1].replaceAll(originalFills[item],ink);
   if(item==='T-shirt') shape=shape.replace('#ffe452',trim);
   if(item==='dress') shape=shape.replace('#ffdf53',trim);
   return shape;
