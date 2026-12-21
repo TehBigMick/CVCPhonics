@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big or Small? · Michael’s Phonics Hub</title>
+<link rel="stylesheet" href="styles/garden.css">
+<body>
+<header><a href="index.html#play">‹ Games</a><span id="count"></span><button id="sound">Sound on</button></header>
+<main>
+<h1>Big or small?</h1>
+<div id="trail" aria-hidden="true"></div>
+<button id="listen"><span aria-hidden="true">▶</span> <span id="line" aria-live="polite"></span></button>
+<p id="hint" role="status"></p>
+<div id="cards"></div>
+<div id="bins">
+<button data-bin="big"><i></i>big</button>
+<button data-bin="small"><i></i>small</button>
+</div>
+<footer><button id="reset">Start again</button><button id="next" hidden>Next pair →</button></footer>
+</main>
+<script src="scripts/garden.js"></script>
+</body></html>

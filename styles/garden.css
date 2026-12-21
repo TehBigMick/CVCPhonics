@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;color:#193954;font:700 18px/1.25 "Trebuchet MS",sans-serif;background:radial-gradient(ellipse 85% 26% at 15% 105%,#8cd19a 99%,transparent 100%),radial-gradient(ellipse 90% 32% at 95% 105%,#b2e49b 99%,transparent 100%),linear-gradient(#bdeaff,#f4fcff 75%)}
+header,main{width:min(94%,850px);margin:auto;text-align:center}
+header,footer,#trail{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;border:2px solid #193954;box-shadow:0 4px #193954;border-radius:18px;background:white;padding:10px 16px;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:4px solid #8b3ce3;outline-offset:4px}
+h1{font-size:clamp(32px,6vh,62px);letter-spacing:-.04em;margin:0}
+#trail{justify-content:center;gap:7px}
+#trail b{width:16px;height:16px;background:white;border:2px solid #285668;border-radius:80% 0}
+#trail .full{background:#27af6b}
+#listen{font-size:clamp(20px,3.8vh,36px);background:#193954;color:white;box-shadow:none;border-radius:24px}
+#listen span:first-child{color:#ffda65;font-size:.8em}
+#hint{margin:14px 0}
+#cards,#bins{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,28px)}
+#cards button{height:clamp(150px,32svh,350px);padding:6px;display:grid;place-items:center;border-radius:28px;touch-action:none;user-select:none;-webkit-user-select:none}
+#cards svg,.ghost svg{height:100%;width:100%;min-height:0;pointer-events:none}
+#cards [aria-pressed=true]{outline:5px solid #ffb82d;background:#fff9dc}
+#cards .done{background:#e4fff0;box-shadow:0 4px #388a66;position:relative;cursor:default}
+.done:after{content:'✓';position:absolute;right:8px;top:8px;background:#167855;color:white;border-radius:50%;width:32px;line-height:32px}
+#bins{margin:20px 0 6px}
+#bins button{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(25px,5vh,46px);background:#ffce63;border-radius:12px 12px 32px 32px;border-top:9px double #193954}
+#bins button+button{background:#c9b7ff}
+#bins i{width:1.1em;height:1.1em;background:white;border:3px solid;border-radius:50%}
+#bins button+button i{width:.55em;height:.55em}
+#bins .over{outline:5px solid #229669}
+.ghost{position:fixed;pointer-events:none;z-index:2;width:120px;height:120px;transform:translate(-50%,-60%);filter:drop-shadow(0 8px 6px #15344540)}
+#next{background:#193954;color:white}
+[hidden]{display:none!important}
+#cards.finish{grid-template-columns:repeat(3,1fr);gap:12px}
+#cards.finish button{height:clamp(90px,19vh,190px)}
+@media(max-width:600px){header,footer{font-size:15px}button,a{padding:10px}#cards button{height:48vw}#hint{font-size:16px}#listen{font-size:19px}}
+@media(max-height:620px) and (orientation:landscape){header{padding:4px 0}h1{font-size:24px}#trail{padding:4px}#hint{margin:6px}#cards button{height:30vh}#bins{margin:12px 0 0}button,a{padding:5px 10px}footer{padding:8px 0}}
